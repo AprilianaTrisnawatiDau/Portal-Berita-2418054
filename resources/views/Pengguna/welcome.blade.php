@@ -17,7 +17,7 @@
                 <img src="{{ asset('storage/images/' . $b->image) }}" alt="{{ $b->title }}">
                 <div class="card-content">
                     <h2>{{ $b->title }}</h2>
-                    <p>{{ \Illuminate\Support\Str::limit($b->content, 100) }}</p>
+                    <p>{!! \Illuminate\Support\Str::limit($b->content, 100) !!}</p>
                     <a href="{{ url('/berita/'.$b->id) }}" class="btn-read">Read more →</a>
                 </div>
             </div>

@@ -18,6 +18,16 @@ class Berita extends Model
         'user_id',
     ];
 
+    // Mutator untuk membersihkan konten dari atribut editor
+    protected function setContentAttribute($value)
+    {
+        // Menghapus data-path-to-node dan data-index-in-node dari HTML
+        $cleaned = preg_replace('/\s*data-path-to-node="[^"]*"/', '', $value);
+        $cleaned = preg_replace('/\s*data-index-in-node="[^"]*"/', '', $cleaned);
+        
+        $this->attributes['content'] = $cleaned;
+    }
+
     public function kategori()
     {
         return $this->belongsTo(Category::class, 'category_id', 'id');
